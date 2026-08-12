@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+publish/
+installer/output/
+installer/third-party/
+installer/*.zip
+*.user
+*.suo
+.vs/
+*.log
+screenshots/*.pid

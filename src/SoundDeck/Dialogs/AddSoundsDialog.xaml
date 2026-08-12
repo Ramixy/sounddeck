@@ -1,0 +1,102 @@
+<Window x:Class="SoundDeck.Dialogs.AddSoundsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавить звуки" Width="860" Height="590" MinWidth="680" MinHeight="470"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Loaded="Window_Loaded">
+    <Grid Background="{DynamicResource WindowBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Margin="22,20,22,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="230"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="BackButton" Content="&#xE72B;" FontFamily="Segoe Fluent Icons"
+                    Style="{StaticResource IconButton}" Click="Back_Click" ToolTip="Назад"/>
+            <Button Grid.Column="1" Content="&#xE74A;" FontFamily="Segoe Fluent Icons"
+                    Style="{StaticResource IconButton}" Click="Up_Click" ToolTip="На уровень выше" Margin="7,0,10,0"/>
+            <TextBox x:Name="PathTextBox" Grid.Column="2" VerticalContentAlignment="Center"
+                     KeyDown="PathTextBox_KeyDown" Padding="12,8"/>
+            <Grid Grid.Column="3" Margin="10,0,0,0">
+                <TextBox x:Name="SearchTextBox" Padding="34,8,10,8" TextChanged="SearchTextBox_TextChanged"/>
+                <TextBlock Text="&#xE721;" FontFamily="Segoe Fluent Icons" Foreground="{DynamicResource MutedTextBrush}"
+                           Margin="11,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                           IsHitTestVisible="False"/>
+                <TextBlock Text="Поиск" Foreground="{DynamicResource MutedTextBrush}" Margin="34,0,0,0"
+                           VerticalAlignment="Center" IsHitTestVisible="False">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Text,ElementName=SearchTextBox}" Value="">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+        </Grid>
+
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Margin="22,0" ClipToBounds="True">
+            <Grid>
+                <DataGrid x:Name="FilesGrid" ItemsSource="{Binding Entries,RelativeSource={RelativeSource AncestorType=Window}}"
+                          IsReadOnly="True" SelectionMode="Extended" RowHeight="52"
+                          MouseDoubleClick="FilesGrid_MouseDoubleClick" SelectionChanged="FilesGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="Имя" Width="*">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="38"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="30" Height="30" CornerRadius="8"
+                                                Background="{DynamicResource AccentSoftBrush}">
+                                            <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons"
+                                                       Foreground="{DynamicResource AccentBrush}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Тип" Binding="{Binding TypeText}" Width="150"/>
+                        <DataGridTextColumn Header="Размер" Binding="{Binding SizeText}" Width="110"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <StackPanel x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Visibility="Collapsed">
+                    <TextBlock Text="&#xE8D6;" FontFamily="Segoe Fluent Icons" FontSize="38"
+                               Foreground="{DynamicResource MutedTextBrush}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Поддерживаемых звуков здесь нет" FontWeight="SemiBold" Margin="0,12,0,0"/>
+                    <TextBlock Text="MP3, WAV, OGG, FLAC и M4A" Foreground="{DynamicResource MutedTextBrush}"
+                               HorizontalAlignment="Center" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2" Margin="22,16,22,20">
+            <StackPanel>
+                <TextBlock Text="Выберите один или несколько файлов" FontWeight="SemiBold"/>
+                <TextBlock x:Name="SelectionText" Text="Ничего не выбрано"
+                           Foreground="{DynamicResource MutedTextBrush}" Margin="0,3,0,0"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Отмена" IsCancel="True" Margin="0,0,8,0"/>
+                <Button x:Name="AddButton" Content="Добавить" Style="{StaticResource AccentButton}"
+                        Click="Add_Click" IsDefault="True" IsEnabled="False"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

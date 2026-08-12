@@ -1,0 +1,278 @@
+<Window x:Class="SoundDeck.ShellWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:infra="clr-namespace:SoundDeck.Infrastructure"
+ Title="SoundDeck" Width="1240" Height="800" MinWidth="980" MinHeight="680"
+ Icon="Assets/Brand/SoundDeck-icon.png"
+ RenderOptions.BitmapScalingMode="HighQuality"
+ TextOptions.TextFormattingMode="Display"
+ TextOptions.TextRenderingMode="ClearType"
+ WindowStartupLocation="CenterScreen" AllowDrop="True" UseLayoutRounding="True"
+ Loaded="Window_Loaded" Closing="Window_Closing" Drop="Window_Drop" DragOver="Window_DragOver">
+ <Window.Resources>
+  <infra:IndexConverter x:Key="IndexConverter"/>
+  <VisualBrush x:Key="SoundPatternBrush"
+               TileMode="Tile"
+               Viewport="0,0,240,190" ViewportUnits="Absolute"
+               Viewbox="0,0,240,190" ViewboxUnits="Absolute"
+               Stretch="None" Opacity="0.055">
+   <VisualBrush.Visual>
+    <Canvas Width="240" Height="190">
+     <TextBlock Text="&#xE720;" FontFamily="Segoe Fluent Icons" FontSize="30"
+                Foreground="{DynamicResource MutedTextBrush}" Canvas.Left="24" Canvas.Top="22"
+                RenderTransformOrigin="0.5,0.5">
+      <TextBlock.RenderTransform><RotateTransform Angle="-14"/></TextBlock.RenderTransform>
+     </TextBlock>
+     <TextBlock Text="&#xE8D6;" FontFamily="Segoe Fluent Icons" FontSize="25"
+                Foreground="{DynamicResource MutedTextBrush}" Canvas.Left="166" Canvas.Top="34"
+                RenderTransformOrigin="0.5,0.5">
+      <TextBlock.RenderTransform><RotateTransform Angle="12"/></TextBlock.RenderTransform>
+     </TextBlock>
+     <TextBlock Text="&#xE768;" FontFamily="Segoe Fluent Icons" FontSize="23"
+                Foreground="{DynamicResource MutedTextBrush}" Canvas.Left="86" Canvas.Top="126"/>
+     <TextBlock Text="&#xE76E;" FontFamily="Segoe Fluent Icons" FontSize="27"
+                Foreground="{DynamicResource MutedTextBrush}" Canvas.Left="192" Canvas.Top="137"
+                RenderTransformOrigin="0.5,0.5">
+      <TextBlock.RenderTransform><RotateTransform Angle="-10"/></TextBlock.RenderTransform>
+     </TextBlock>
+     <Path Data="M 9,12 C 20,1 28,23 39,12 S 57,1 68,12"
+           Stroke="{DynamicResource MutedTextBrush}" StrokeThickness="2"
+           Canvas.Left="86" Canvas.Top="67"/>
+     <Ellipse Width="6" Height="6" Fill="{DynamicResource MutedTextBrush}"
+              Canvas.Left="30" Canvas.Top="145"/>
+     <Ellipse Width="4" Height="4" Fill="{DynamicResource MutedTextBrush}"
+              Canvas.Left="151" Canvas.Top="106"/>
+    </Canvas>
+   </VisualBrush.Visual>
+  </VisualBrush>
+ </Window.Resources>
+ <Window.InputBindings>
+  <KeyBinding Key="Space" Command="{Binding PauseCommand}"/>
+  <KeyBinding Key="Enter" Command="{Binding PlayCommand}"/>
+  <KeyBinding Key="Delete" Command="{Binding DeleteSoundCommand}"/>
+ </Window.InputBindings>
+ <Grid Background="{DynamicResource WindowBackgroundBrush}">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="36"/><RowDefinition Height="Auto"/>
+   <RowDefinition Height="*"/><RowDefinition Height="42"/>
+  </Grid.RowDefinitions>
+  <Canvas IsHitTestVisible="False" ClipToBounds="True" Grid.RowSpan="4">
+   <Ellipse Width="520" Height="520" Fill="{DynamicResource AmbientBrushOne}" Opacity="0.10"
+            Canvas.Left="-230" Canvas.Top="-250">
+    <Ellipse.Effect><BlurEffect Radius="100"/></Ellipse.Effect>
+   </Ellipse>
+   <Ellipse Width="620" Height="620" Fill="{DynamicResource AmbientBrushTwo}" Opacity="0.075"
+            Canvas.Right="-250" Canvas.Bottom="-310">
+    <Ellipse.Effect><BlurEffect Radius="120"/></Ellipse.Effect>
+   </Ellipse>
+   <Path Data="M 20,560 C 260,410 420,700 680,520 S 1040,350 1260,510"
+         Stroke="{DynamicResource AmbientBrushTwo}" StrokeThickness="2" Opacity="0.12"/>
+  </Canvas>
+  <Rectangle Grid.RowSpan="4" Fill="{StaticResource SoundPatternBrush}"
+             IsHitTestVisible="False"/>
+  <Menu>
+   <MenuItem Header="_Файл">
+    <MenuItem Header="Добавить звуки…" Command="{Binding AddFilesCommand}"/><Separator/>
+    <MenuItem Header="Открыть папку звуков" Click="OpenSoundsFolder_Click"/><Separator/>
+    <MenuItem Header="Выход" Click="Exit_Click"/>
+   </MenuItem>
+   <MenuItem Header="_Правка">
+    <MenuItem Header="Переименовать" Command="{Binding RenameSoundCommand}"/>
+    <MenuItem Header="Переместить…" Command="{Binding MoveSoundCommand}"/>
+    <MenuItem Header="Удалить" Command="{Binding DeleteSoundCommand}"/>
+   </MenuItem>
+   <MenuItem Header="_Воспроизведение">
+    <MenuItem Header="Воспроизвести" Command="{Binding PlayCommand}"/>
+    <MenuItem Header="Пауза / продолжить" Command="{Binding PauseCommand}"/>
+    <MenuItem Header="Остановить" Command="{Binding StopCommand}"/>
+   </MenuItem>
+   <MenuItem Header="_Окно">
+    <MenuItem Header="Микрофон для приложений…" Command="{Binding ConfigureMicrophoneCommand}"/>
+    <Separator/>
+    <MenuItem Header="Сменить тему" Command="{Binding ToggleThemeCommand}"/>
+   </MenuItem>
+   <MenuItem Header="_Справка"><MenuItem Header="О программе" Click="About_Click"/></MenuItem>
+  </Menu>
+  <Border Grid.Row="1" Style="{StaticResource CardStyle}" Margin="12,10,12,10" Padding="14">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition Height="58"/></Grid.RowDefinitions>
+    <Grid>
+     <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+      <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="18"/>
+      <ColumnDefinition Width="*"/><ColumnDefinition Width="90"/><ColumnDefinition Width="160"/>
+      <ColumnDefinition Width="Auto"/>
+     </Grid.ColumnDefinitions>
+     <Button Grid.Column="0" Content="&#xE892;" FontFamily="Segoe Fluent Icons" Style="{StaticResource IconButton}" Command="{Binding PreviousCommand}" ToolTip="Предыдущий"/>
+     <Button Grid.Column="1" Content="&#xE768;" FontFamily="Segoe Fluent Icons" Style="{StaticResource IconButton}" Command="{Binding PlayCommand}" ToolTip="Воспроизвести" Margin="5,0,0,0"/>
+     <Button Grid.Column="2" Content="&#xE769;" FontFamily="Segoe Fluent Icons" Style="{StaticResource IconButton}" Command="{Binding PauseCommand}" ToolTip="Пауза" Margin="5,0,0,0"/>
+     <Button Grid.Column="3" Content="&#xE71A;" FontFamily="Segoe Fluent Icons" Style="{StaticResource IconButton}" Command="{Binding StopCommand}" ToolTip="Остановить" Margin="5,0,0,0"/>
+     <Button Grid.Column="4" Content="&#xE893;" FontFamily="Segoe Fluent Icons" Style="{StaticResource IconButton}" Command="{Binding NextCommand}" ToolTip="Следующий" Margin="5,0,0,0"/>
+     <Grid Grid.Column="6" Margin="0,0,14,0">
+      <Grid.RowDefinitions><RowDefinition Height="18"/><RowDefinition Height="24"/></Grid.RowDefinitions>
+      <TextBlock Text="{Binding NowPlaying}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+      <Slider Grid.Row="1" Minimum="0" Maximum="{Binding PlaybackMaximum}"
+       Value="{Binding PlaybackPosition,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+     </Grid>
+     <TextBlock Grid.Column="7" Text="{Binding PositionText}" VerticalAlignment="Center"
+      Foreground="{DynamicResource MutedTextBrush}" HorizontalAlignment="Center"/>
+     <StackPanel Grid.Column="8" Orientation="Horizontal" VerticalAlignment="Center">
+      <TextBlock Text="VOL" VerticalAlignment="Center" Margin="0,0,8,0"/>
+      <Slider Width="92" Minimum="0" Maximum="1" Value="{Binding Volume,Mode=TwoWay}"/>
+      <TextBlock Text="{Binding VolumeText}" Width="42" VerticalAlignment="Center" Margin="7,0,0,0"/>
+     </StackPanel>
+     <Button Grid.Column="9" Content="&#xE790;" FontFamily="Segoe Fluent Icons" Style="{StaticResource IconButton}"
+      Command="{Binding ToggleThemeCommand}" ToolTip="Сменить тему" Margin="10,0,0,0"/>
+    </Grid>
+    <Grid Grid.Row="1" Margin="0,8,0,0">
+     <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="5*"/><ColumnDefinition Width="16"/>
+      <ColumnDefinition Width="5*"/><ColumnDefinition Width="18"/>
+      <ColumnDefinition Width="Auto"/><ColumnDefinition Width="14"/>
+      <ColumnDefinition Width="Auto"/><ColumnDefinition Width="8"/>
+      <ColumnDefinition Width="Auto"/>
+     </Grid.ColumnDefinitions>
+     <Grid>
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <TextBlock Text="Вывод" VerticalAlignment="Center" Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,10,0"/>
+      <ComboBox Grid.Column="1" ItemsSource="{Binding OutputDevices}" SelectedItem="{Binding PrimaryDevice}" MinWidth="180"/>
+     </Grid>
+     <Grid Grid.Column="2">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <CheckBox Content="Дублировать" IsChecked="{Binding UseSecondaryDevice}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+      <ComboBox Grid.Column="1" ItemsSource="{Binding OutputDevices}" SelectedItem="{Binding SecondaryDevice}"
+       IsEnabled="{Binding UseSecondaryDevice}" MinWidth="160"/>
+     </Grid>
+     <CheckBox Grid.Column="4" Content="Параллельный запуск" IsChecked="{Binding AllowSimultaneousPlayback}" VerticalAlignment="Center"/>
+     <Button Grid.Column="6" Content="Проверить звук" Command="{Binding TestSoundCommand}" Padding="12,7"/>
+     <Button Grid.Column="8" Content="Добавить звуки" Style="{StaticResource AccentButton}" Command="{Binding AddFilesCommand}" Padding="14,7"/>
+    </Grid>
+   </Grid>
+  </Border>
+  <Grid Grid.Row="2" Margin="12,0,12,10">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="255"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border Style="{StaticResource CardStyle}" Padding="12">
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <StackPanel Orientation="Horizontal" Margin="4,0,0,12">
+      <Image Source="Assets/Brand/SoundDeck-icon.png" Width="32" Height="32" Margin="0,0,10,0"/>
+      <StackPanel VerticalAlignment="Center">
+       <TextBlock Text="SoundDeck" FontSize="16" FontWeight="SemiBold"/>
+       <TextBlock Text="Библиотека" FontSize="11" Foreground="{DynamicResource MutedTextBrush}"/>
+      </StackPanel>
+     </StackPanel>
+     <Grid Grid.Row="1" Margin="0,0,0,10">
+      <TextBox Text="{Binding SearchText,UpdateSourceTrigger=PropertyChanged}" Padding="12,8,30,8" ToolTip="Поиск"/>
+      <Button Content="&#xE711;" FontFamily="Segoe Fluent Icons" Command="{Binding ClearSearchCommand}" Width="27" Height="27" MinHeight="27"
+       Padding="0" BorderThickness="0" Background="Transparent" HorizontalAlignment="Right" Margin="0,0,5,0"/>
+     </Grid>
+     <TreeView Grid.Row="2" ItemsSource="{Binding CategoryTree}" SelectedItemChanged="CategoryTree_SelectedItemChanged">
+      <TreeView.ItemTemplate>
+       <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+        <Grid Margin="2">
+         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+         <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+         <Border Grid.Column="1" Background="{DynamicResource AccentSoftBrush}" CornerRadius="9" Padding="7,1" Margin="8,0,0,0">
+          <TextBlock Text="{Binding Count}" Foreground="{DynamicResource AccentBrush}" FontSize="11"/>
+         </Border>
+        </Grid>
+       </HierarchicalDataTemplate>
+      </TreeView.ItemTemplate>
+     </TreeView>
+     <Grid Grid.Row="3" Margin="0,10,0,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Button Content="Добавить категорию" Command="{Binding AddCategoryCommand}"/>
+      <Button Grid.Column="1" Content="&#xE70F;" FontFamily="Segoe Fluent Icons" Style="{StaticResource IconButton}" Width="34" Height="34" MinHeight="34"
+       Command="{Binding RenameCategoryCommand}" ToolTip="Переименовать" Margin="6,0,0,0"/>
+      <Button Grid.Column="2" Content="&#xE74D;" FontFamily="Segoe Fluent Icons" Style="{StaticResource IconButton}" Width="34" Height="34" MinHeight="34"
+       Command="{Binding DeleteCategoryCommand}" ToolTip="Удалить" Margin="6,0,0,0"/>
+     </Grid>
+    </Grid>
+   </Border>
+   <Border Grid.Column="2" Style="{StaticResource CardStyle}" ClipToBounds="True">
+    <Grid Margin="1">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <Border Background="{DynamicResource AccentSoftBrush}" Padding="12,8"
+      Visibility="{Binding HasNotification,Converter={StaticResource BooleanToVisibilityConverter}}">
+      <TextBlock Text="{Binding Notification}" TextWrapping="Wrap"/>
+     </Border>
+     <DataGrid Grid.Row="1" ItemsSource="{Binding FilteredSounds}" SelectedItem="{Binding SelectedSound,Mode=TwoWay}"
+      AlternationCount="1000000" MouseDoubleClick="SoundsGrid_MouseDoubleClick" IsReadOnly="True">
+      <DataGrid.ContextMenu>
+       <ContextMenu Style="{StaticResource SoundContextMenuStyle}">
+        <ContextMenu.Resources>
+         <Style TargetType="MenuItem" BasedOn="{StaticResource SoundContextMenuItemStyle}"/>
+        </ContextMenu.Resources>
+        <MenuItem Header="Воспроизвести" Command="{Binding PlacementTarget.DataContext.PlayCommand,RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+        <MenuItem Header="Переименовать…" Command="{Binding PlacementTarget.DataContext.RenameSoundCommand,RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+        <MenuItem Header="Переместить…" Command="{Binding PlacementTarget.DataContext.MoveSoundCommand,RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+        <MenuItem Header="Горячая клавиша…" Command="{Binding PlacementTarget.DataContext.AssignHotkeyCommand,RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+        <Separator/>
+        <MenuItem Header="Удалить из библиотеки" Command="{Binding PlacementTarget.DataContext.DeleteSoundCommand,RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+       </ContextMenu>
+      </DataGrid.ContextMenu>
+      <DataGrid.Columns>
+       <DataGridTemplateColumn Header="#" Width="54">
+        <DataGridTemplateColumn.CellTemplate><DataTemplate>
+         <TextBlock Foreground="{DynamicResource MutedTextBrush}" Text="{Binding (ItemsControl.AlternationIndex),RelativeSource={RelativeSource AncestorType=DataGridRow},Converter={StaticResource IndexConverter}}"/>
+        </DataTemplate></DataGridTemplateColumn.CellTemplate>
+       </DataGridTemplateColumn>
+       <DataGridTemplateColumn Header="Название" Width="*">
+        <DataGridTemplateColumn.CellTemplate><DataTemplate>
+         <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Border Width="32" Height="32" CornerRadius="9" Background="{DynamicResource AccentSoftBrush}">
+           <TextBlock Text="&#xE8D6;" FontFamily="Segoe Fluent Icons" Foreground="{DynamicResource AccentBrush}"
+                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+           <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+           <TextBlock Text="{Binding FolderText}" Foreground="{DynamicResource MutedTextBrush}" FontSize="11"
+                      TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+          </StackPanel>
+         </Grid>
+        </DataTemplate></DataGridTemplateColumn.CellTemplate>
+       </DataGridTemplateColumn>
+       <DataGridTextColumn Header="Формат" Binding="{Binding FormatText}" Width="90"/>
+       <DataGridTextColumn Header="Длительность" Binding="{Binding DurationText}" Width="125"/>
+       <DataGridTextColumn Header="Горячая клавиша" Binding="{Binding Hotkey}" Width="170"/>
+      </DataGrid.Columns>
+     </DataGrid>
+     <Border Grid.Row="1" Background="Transparent" IsHitTestVisible="False"
+             Visibility="{Binding IsLibraryEmpty,Converter={StaticResource BooleanToVisibilityConverter}}">
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="430">
+       <Border Width="66" Height="66" CornerRadius="20" Background="{DynamicResource AccentSoftBrush}"
+               HorizontalAlignment="Center">
+        <TextBlock Text="&#xE8D6;" FontFamily="Segoe Fluent Icons" FontSize="28"
+                   Foreground="{DynamicResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+       </Border>
+       <TextBlock Text="Твоя звуковая библиотека" FontSize="22" FontWeight="SemiBold"
+                  HorizontalAlignment="Center" Margin="0,18,0,0"/>
+       <TextBlock Text="Перетащи сюда MP3, WAV, OGG, FLAC или M4A — либо нажми «Добавить звуки»."
+                  TextWrapping="Wrap" TextAlignment="Center" Foreground="{DynamicResource MutedTextBrush}"
+                  Margin="0,8,0,0"/>
+      </StackPanel>
+     </Border>
+    </Grid>
+   </Border>
+  </Grid>
+  <Border Grid.Row="3" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0">
+   <Grid Margin="16,0">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <TextBlock Text="{Binding CurrentCategoryName}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+     <Button Content="{Binding VirtualMicrophoneStatus}" Command="{Binding ConfigureMicrophoneCommand}"
+      Margin="14,0,0,0" Padding="10,4" MinHeight="28" FontSize="12"/>
+     <TextBlock Text="Друзьям" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"
+                Margin="16,0,7,0"/>
+     <Slider Width="90" Minimum="0.25" Maximum="4" Value="{Binding BroadcastGain,Mode=TwoWay}"
+             ToolTip="Усиление звуков в виртуальном микрофоне"/>
+     <TextBlock Text="{Binding BroadcastGainText}" Width="38" VerticalAlignment="Center" Margin="7,0,0,0"/>
+    </StackPanel>
+    <TextBlock Grid.Column="1" Text="{Binding SoundCountText}" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center" Margin="20,0"/>
+    <TextBlock Grid.Column="2" Text="{Binding SelectedCountText}" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center" Margin="20,0"/>
+    <TextBlock Grid.Column="3" Text="{Binding TotalDurationText}" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center" Margin="20,0,0,0"/>
+   </Grid>
+  </Border>
+ </Grid>
+</Window>

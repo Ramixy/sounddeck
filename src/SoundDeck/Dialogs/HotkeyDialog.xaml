@@ -1,0 +1,29 @@
+<Window x:Class="SoundDeck.Dialogs.HotkeyDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Горячая клавиша" Width="460" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False" PreviewKeyDown="Window_PreviewKeyDown">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Нажмите сочетание клавиш" FontSize="18" FontWeight="SemiBold"/>
+        <TextBlock Grid.Row="1" Margin="0,7,0,16" Foreground="{DynamicResource MutedTextBrush}"
+                   Text="Используйте Ctrl, Alt, Shift или Win. Backspace очищает сочетание."
+                   TextWrapping="Wrap"/>
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}" Background="{DynamicResource AccentSoftBrush}" Padding="18">
+            <TextBlock x:Name="HotkeyText" Text="Не назначено" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+        </Border>
+        <CheckBox x:Name="GlobalCheckBox" Grid.Row="3" Content="Работает глобально, даже когда SoundDeck свёрнут"
+                  Margin="2,16,0,0"/>
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Отмена" IsCancel="True" Margin="0,0,8,0"/>
+            <Button Content="Сохранить" IsDefault="True" Style="{StaticResource AccentButton}" Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

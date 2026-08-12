@@ -1,0 +1,88 @@
+<Window x:Class="SoundDeck.Dialogs.MicrophoneSetupDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Микрофон для приложений" Width="620" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Grid Margin="26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel>
+            <TextBlock Text="Микрофон для Discord, игр и звонков" FontSize="20" FontWeight="SemiBold"/>
+            <TextBlock Margin="0,7,0,0" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap"
+                       Text="SoundDeck смешивает голос и запускаемые звуки, затем отправляет результат в VB-CABLE или VoiceMeeter."/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}" Background="{DynamicResource AccentSoftBrush}"
+                Padding="14" Margin="0,18,0,18">
+            <TextBlock TextWrapping="Wrap"
+                       Text="SoundDeck автоматически назначает CABLE Output системным микрофоном. Если приложение закреплено за старым устройством, выберите в нём «По умолчанию» один раз."/>
+        </Border>
+
+        <StackPanel Grid.Row="2">
+            <TextBlock Text="Твой физический микрофон" FontWeight="SemiBold" Margin="2,0,0,7"/>
+            <ComboBox x:Name="MicrophoneComboBox" DisplayMemberPath="Name"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,16,0,0">
+            <TextBlock Text="Виртуальное устройство вывода" FontWeight="SemiBold" Margin="2,0,0,7"/>
+            <ComboBox x:Name="VirtualOutputComboBox" DisplayMemberPath="Name"/>
+            <TextBlock Margin="2,6,0,0" Foreground="{DynamicResource MutedTextBrush}"
+                       Text="Рекомендуется: CABLE Input (VB-Audio Virtual Cable)."/>
+        </StackPanel>
+
+        <Grid Grid.Row="4" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="50"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Громкость микрофона" VerticalAlignment="Center" Margin="2,0,14,0"/>
+            <Slider x:Name="MicrophoneVolumeSlider" Grid.Column="1" Minimum="0" Maximum="2" Value="1"/>
+            <TextBlock x:Name="MicrophoneVolumeText" Grid.Column="2" VerticalAlignment="Center"
+                       HorizontalAlignment="Right"/>
+        </Grid>
+
+        <Grid Grid.Row="5" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="50"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Margin="2,0,14,0">
+                <TextBlock Text="Громкость звуков для друзей" VerticalAlignment="Center"/>
+                <TextBlock Text="Усиление перед Discord и играми" FontSize="11"
+                           Foreground="{DynamicResource MutedTextBrush}" Margin="0,2,0,0"/>
+            </StackPanel>
+            <Slider x:Name="BroadcastGainSlider" Grid.Column="1" Minimum="0.25" Maximum="4" Value="1.8"/>
+            <TextBlock x:Name="BroadcastGainText" Grid.Column="2" VerticalAlignment="Center"
+                       HorizontalAlignment="Right"/>
+        </Grid>
+
+        <CheckBox x:Name="EnabledCheckBox" Grid.Row="6" Margin="2,18,0,0"
+                  Content="Включить общий виртуальный микрофон"/>
+
+        <CheckBox x:Name="MakeDefaultCheckBox" Grid.Row="7" Margin="2,10,0,0"
+                  Content="Использовать CABLE Output как основной микрофон Windows"/>
+
+        <Grid Grid.Row="8" Margin="0,24,0,0">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="О VB-CABLE" Click="OpenCableSite_Click"/>
+                <Button Content="Параметры звука Windows" Click="OpenWindowsSound_Click" Margin="8,0,0,0"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Отмена" IsCancel="True" Margin="0,0,8,0"/>
+                <Button Content="Сохранить" Style="{StaticResource AccentButton}" IsDefault="True" Click="Save_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>SoundDeck</AssemblyName>
+    <RootNamespace>SoundDeck</RootNamespace>
+    <ApplicationIcon>Assets\Brand\SoundDeck.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="NAudio.Vorbis" Version="1.5.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\Brand\SoundDeck-icon.png" />
+  </ItemGroup>
+  <Target Name="RemoveLegacyStarterSounds" AfterTargets="Build;Publish">
+    <RemoveDir Directories="$(OutDir)StarterSounds;$(PublishDir)StarterSounds" />
+  </Target>
+</Project>
